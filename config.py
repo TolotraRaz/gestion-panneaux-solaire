@@ -1,10 +1,12 @@
 # Configuration du projet Solaire
+import os
 
 # SQL Server
-DB_SERVER = r"localhost\SQLEXPRESS"
+DB_SERVER = "localhost,1433"
 DB_NAME = "SolaireDB"
-DB_DRIVER = "{ODBC Driver 17 for SQL Server}"
-DB_TRUSTED_CONNECTION = "yes"
+DB_DRIVER = "{ODBC Driver 18 for SQL Server}"
+DB_USER = "sa"
+DB_PASSWORD = "VotreMotDePasseFort123!"
 
 # Paramètres solaires
 RENDEMENT_PANNEAU = 0.4          # 40% de rendement réel

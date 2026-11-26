@@ -11,22 +11,15 @@ import config
 
 
 def get_connection(database=None):
-    """
-    Établit et retourne une connexion à SQL Server.
-    
-    Args:
-        database: Nom de la base de données. Si None, utilise config.DB_NAME.
-                  Passer "" pour se connecter sans spécifier de base (utile pour CREATE DATABASE).
-    
-    Returns:
-        pyodbc.Connection: Connexion à SQL Server.
-    """
     db_name = config.DB_NAME if database is None else database
 
     conn_str = (
         f"DRIVER={config.DB_DRIVER};"
         f"SERVER={config.DB_SERVER};"
-        f"Trusted_Connection={config.DB_TRUSTED_CONNECTION};"
+        f"UID={config.DB_USER};"
+        f"PWD={config.DB_PASSWORD};"
+        "Encrypt=yes;"
+        "TrustServerCertificate=yes;"
     )
 
     if db_name:
